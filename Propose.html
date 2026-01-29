@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special | 2025</title>
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com"></script>
+    <script src="https://cdnjs.cloudflare.com"></script>
+    <script src="https://cdn.jsdelivr.net"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        @import url('https://fonts.cdnfonts.com');
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #ff4d94 0%, #ff0055 100%);
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #0c0a09;
+            color: #f8fafc;
+            font-family: 'Satoshi', sans-serif;
+        }
+
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(to bottom, #fff, #ffb3d9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(12, 10, 9, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        /* Progress Bar */
+        #progress-track {
+            width: 200px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        #progress-fill {
+            width: 20%;
+            height: 100%;
+            background: var(--primary-gradient);
+            transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary-gradient);
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 0, 85, 0.6);
+        }
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Aurora Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .aurora {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            filter: blur(80px);
+            opacity: 0.5;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-20%, -20%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        .step-container {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .step-container.active {
+            display: flex;
+        }
+
+        /* Polaroid Effect */
+        .polaroid {
+            background: white;
+            padding: 12px 12px 40px 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transform: rotate(-3deg);
+            transition: transform 0.1s ease-out;
+        }
+        .polaroid img { width: 100%; height: auto; object-fit: cover; }
+    </style>
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="aurora">
+        <div class="blob" style="background: hsla(333,70%,55%,.4); top: -10%; left: -10%;"></div>
+        <div class="blob" style="background: hsla(282, 82%, 54%, .3); bottom: -10%; right: -10%; animation-delay: -5s;"></div>
+        <div class="blob" style="background: hsla(210, 89%, 60%, .3); top: 20%; right: 10%; animation-delay: -10s;"></div>
+        <div class="blob" style="background: hsla(35, 90%, 60%, .3); bottom: 10%; left: 10%; animation-delay: -15s;"></div>
+    </div>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Header / Progress -->
+    <div class="fixed top-8 left-0 w-full flex flex-col items-center z-50">
+        <div id="progress-track">
+            <div id="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- Main Journey -->
+    <main class="relative z-10 min-h-screen flex items-center justify-center p-6">
+        
+        <!-- Step 1 -->
+        <div id="step1" class="step-container active flex-col items-center text-center max-w-md">
+            <div class="text-6xl mb-6 animate-bounce">❤️</div>
+            <h1 class="serif-title text-5xl md:text-6xl mb-4">Hey Beautiful,</h1>
+            <p class="text-gray-300 text-lg mb-8">I built a little world for you, just to bring a smile to your face on this special day.</p>
+            <button onclick="nextStep(2)" class="btn-primary px-10 py-4 rounded-full font-bold text-lg">Let's Begin</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="step2" class="step-container flex-col items-center text-center max-w-md">
+            <div class="text-6xl mb-6">🎉</div>
+            <h1 class="serif-title text-6xl mb-4">l 🫶🏻 u !</h1>
+            <p class="text-gray-300 text-lg mb-8">Every time I see you, my heart skips a beat.</p>
+            <button onclick="nextStep(3)" class="btn-primary px-10 py-4 rounded-full font-bold text-lg">There's more...</button>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="step3" class="step-container flex-col items-center text-center max-w-4xl">
+            <h1 class="serif-title text-4xl mb-8">A Few Things I Adore</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+                <div class="glass-card p-6 rounded-3xl text-left">
+                    <span class="text-2xl">✨</span>
+                    <h3 class="font-bold mt-2">Your Smile</h3>
+                    <p class="text-sm text-gray-400">The way it lights up the darkest rooms.</p>
+                </div>
+                <div class="glass-card p-6 rounded-3xl text-left">
+                    <span class="text-2xl">🧠</span>
+                    <h3 class="font-bold mt-2">Your Mind</h3>
+                    <p class="text-sm text-gray-400">Brilliant, kind, and always inspiring.</p>
+                </div>
+                <div class="glass-card p-6 rounded-3xl text-left md:col-span-2 border-pink-500/30">
+                    <span class="text-2xl">🌟</span>
+                    <h3 class="font-bold mt-2">Everything Else</h3>
+                    <p class="text-sm text-gray-400">The way you talk, your laugh, and just being yourself makes life feel like magic.</p>
+                </div>
+            </div>
+            <button onclick="nextStep(4)" class="btn-primary mt-10 px-10 py-4 rounded-full font-bold text-lg">Keep Going</button>
+        </div>
+
+        <!-- Step 4 -->
+        <div id="step4" class="step-container flex-col items-center text-center max-w-lg">
+            <h1 class="serif-title text-4xl mb-6">That One Time...</h1>
+            <div id="polaroid-container" class="mb-8 cursor-pointer">
+                <div class="polaroid">
+                    <img src="https://i.ibb.co/6Z6XgCg/crush.webp" alt="Memory">
+                    <p class="text-black font-handwriting mt-4 text-xl" style="font-family: 'Comic Sans MS', cursive;">Our favorite memory.</p>
+                </div>
+            </div>
+            <p class="text-gray-300 mb-8 italic">"Every moment with you feels like a scene from a movie I'd watch on repeat."</p>
+            <button onclick="nextStep(5)" class="btn-primary px-10 py-4 rounded-full font-bold text-lg">One last thing...</button>
+        </div>
+
+        <!-- Step 5 -->
+        <div id="step5" class="step-container flex-col items-center text-center max-w-md">
+            <div class="text-7xl mb-6 text-red-900 drop-shadow-2xl">❤️</div>
+            <h1 class="serif-title text-6xl mb-6">PATLIN BAI 💗</h1>
+            <div id="final-message" class="hidden opacity-0 text-2xl font-bold text-pink-400 mb-8">
+                HAPPY PROPOSE DAY BABY 🐯, my crush! ❤️
+            </div>
+            <button id="celebrate-btn" onclick="startFinale()" class="btn-primary px-12 py-5 rounded-full font-bold text-xl uppercase tracking-widest">Celebrate!</button>
+        </div>
+
+    </main>
+
+    <script>
+        // --- THREE.JS BACKGROUND ---
+        let scene, camera, renderer, hearts = [];
+        function initThree() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            // Heart Shape
+            const x = 0, y = 0;
+            const heartShape = new THREE.Shape();
+            heartShape.moveTo( x + 5, y + 5 );
+            heartShape.bezierCurveTo( x + 5, y + 5, x + 4, y, x, y );
+            heartShape.bezierCurveTo( x - 6, y, x - 6, y + 7,x - 6, y + 7 );
+            heartShape.bezierCurveTo( x - 6, y + 11, x - 3, y + 15.4, x + 5, y + 19 );
+            heartShape.bezierCurveTo( x + 12, y + 15.4, x + 16, y + 11, x + 16, y + 7 );
+            heartShape.bezierCurveTo( x + 16, y + 7, x + 16, y, x + 10, y );
+            heartShape.bezierCurveTo( x + 7, y, x + 5, y + 5, x + 5, y + 5 );
+
+            const geometry = new THREE.ExtrudeGeometry(heartShape, { depth: 2, bevelEnabled: true, bevelThickness: 1, bevelSize: 1 });
+            const material = new THREE.MeshPhongMaterial({ color: 0xff4d94, shininess: 100 });
+
+            for(let i=0; i<25; i++) {
+                const heart = new THREE.Mesh(geometry, material);
+                heart.position.set(Math.random()*100 - 50, Math.random()*100 - 50, Math.random()*100 - 150);
+                heart.rotation.x = Math.PI;
+                heart.rotation.z = Math.random() * Math.PI;
+                heart.scale.set(0.5, 0.5, 0.5);
+                scene.add(heart);
+                hearts.push({
+                    mesh: heart,
+                    speed: 0.01 + Math.random() * 0.02,
+                    offset: Math.random() * Math.PI * 2
+                });
+            }
+
+            const light = new THREE.DirectionalLight(0xffffff, 1);
+            light.position.set(0, 0, 1);
+            scene.add(light);
+            scene.add(new THREE.AmbientLight(0x404040));
+
+            camera.position.z = 50;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            hearts.forEach(h => {
+                h.mesh.position.y += Math.sin(Date.now() * 0.001 + h.offset) * 0.1;
+                h.mesh.rotation.y += h.speed;
+            });
+            renderer.render(scene, camera);
+        }
+
+        // --- NAVIGATION LOGIC ---
+        let currentStep = 1;
+        function nextStep(step) {
+            const currentEl = document.getElementById(`step${currentStep}`);
+            const nextEl = document.getElementById(`step${step}`);
+            
+            gsap.to(currentEl, { 
+                opacity: 0, 
+                y: -20, 
+                scale: 0.9, 
+                duration: 0.6, 
+                onComplete: () => {
+                    currentEl.classList.remove('active');
+                    nextEl.classList.add('active');
+                    gsap.fromTo(nextEl, 
+                        { opacity: 0, y: 20, scale: 1.1 }, 
+                        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power2.out" }
+                    );
+                    currentStep = step;
+                    updateProgress(step);
+                }
+            });
+        }
+
+        function updateProgress(step) {
+            const fill = document.getElementById('progress-fill');
+            fill.style.width = (step * 20) + "%";
+        }
+
+        // --- FINALE ---
+        function startFinale() {
+            const btn = document.getElementById('celebrate-btn');
+            const finalMsg = document.getElementById('final-message');
+            
+            btn.disabled = true;
+            gsap.to(btn, { opacity: 0, scale: 0.5, duration: 0.5 });
+            
+            finalMsg.classList.remove('hidden');
+            gsap.to(finalMsg, { opacity: 1, y: -10, duration: 1, delay: 0.5 });
+
+            // Confetti Bursts
+            const end = Date.now() + (5 * 1000);
+            const colors = ['#ff0055', '#ff4d94', '#ffffff', '#ffd700'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.8 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.8 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // Emoji Shower
+            const scalar = 2;
+            const heart = confetti.shapeFromText({ text: '❤️', scalar });
+            const spark = confetti.shapeFromText({ text: '✨', scalar });
+
+            confetti({
+                shapes: [heart, spark],
+                particleCount: 50,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            // 3D Hearts Swirl Away
+            hearts.forEach((h, i) => {
+                gsap.to(h.mesh.position, {
+                    x: (Math.random() - 0.5) * 200,
+                    y: 100,
+                    z: -200,
+                    duration: 3,
+                    delay: i * 0.05,
+                    ease: "power2.in"
+                });
+                gsap.to(h.mesh.material, { opacity: 0, duration: 2, delay: 1 });
+            });
+        }
+
+        // --- INTERACTION ---
+        const polaroid = document.getElementById('polaroid-container');
+        document.addEventListener('mousemove', (e) => {
+            if(currentStep === 4) {
+                const x = (window.innerWidth / 2 - e.pageX) / 20;
+                const y = (window.innerHeight / 2 - e.pageY) / 20;
+                gsap.to(polaroid, { rotationY: -x, rotationX: y, duration: 0.5 });
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Initialize
+        initThree();
+        animate();
+        gsap.to('#step1', { opacity: 1, y: 0, duration: 1, delay: 0.5 });
+    </script>
+</body>
+</html>
